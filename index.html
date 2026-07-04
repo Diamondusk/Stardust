@@ -125,18 +125,29 @@
             box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6), inset 0 0 25px rgba(102, 252, 241, 0.05);
         }
 
+        /* ปรับปรุงการแสดงผลช่องกรอกข้อมูลให้อ่านง่ายขึ้น */
         .glass-input {
-            background: rgba(2, 4, 10, 0.45);
-            border: 1px solid rgba(102, 252, 241, 0.25);
-            color: white;
+            background: rgba(15, 23, 42, 0.85); /* ทำให้พื้นหลังทึบขึ้นเล็กน้อย */
+            border: 1px solid rgba(102, 252, 241, 0.4);
+            color: #ffffff; /* ปรับตัวอักษรให้เป็นสีขาวสว่าง */
+            font-weight: 400;
             transition: all 0.3s ease;
+        }
+        
+        .glass-input::placeholder {
+            color: #94a3b8; /* สี Placeholder ให้อ่านง่ายแต่ไม่แย่งสายตา */
         }
 
         .glass-input:focus {
-            background: rgba(255, 255, 255, 0.08);
+            background: rgba(30, 41, 59, 0.95);
             border-color: #66FCF1;
             box-shadow: 0 0 15px rgba(102, 252, 241, 0.45);
             outline: none;
+        }
+        
+        /* ปรับ Label ให้อ่านง่ายขึ้น */
+        label.text-gray-400 {
+            color: #cbd5e1 !important; /* สว่างขึ้นกว่าเดิมเล็กน้อย */
         }
 
         .space-radio { accent-color: #66FCF1; width: 1.2rem; height: 1.2rem; cursor: pointer; }
@@ -343,9 +354,14 @@
                         <select id="ward-filter-pcu" onchange="filterWard()" class="glass-input w-full p-2 rounded text-sm text-starlight-cyan font-medium">
                             <option value="All">ทั้งหมด</option>
                             <option value="PCU ทับคล้อ">PCU ทับคล้อ</option>
-                            <option value="รพ.สต. บ้านสายดงยาง">รพ.สต. บ้านสายดงยาง</option>
                             <option value="รพ.สต. เขาทราย">รพ.สต. เขาทราย</option>
                             <option value="รพ.สต. บ้านวังแดง">รพ.สต. บ้านวังแดง</option>
+                            <option value="รพ.สต. บ้านเขาเจ็ดลูก(ไดวน)">รพ.สต. บ้านเขาเจ็ดลูก(ไดวน)</option>
+                            <option value="รพ.สต. บ้านไดอีเผือก">รพ.สต. บ้านไดอีเผือก</option>
+                            <option value="รพ.สต. บ้านสายดงยาง">รพ.สต. บ้านสายดงยาง</option>
+                            <option value="รพ.สต. ตำบลเขาเจ็ดลูก">รพ.สต. ตำบลเขาเจ็ดลูก</option>
+                            <option value="รพ.สต. บ้านท้ายทุ่งหมู่2">รพ.สต. บ้านท้ายทุ่งหมู่2</option>
+                            <option value="รพ.สต. ตำบลท้ายทุ่ง(วังกระชัน)">รพ.สต. ตำบลท้ายทุ่ง(วังกระชัน)</option>
                             <option value="นอกเขต">นอกเขต</option>
                         </select>
                     </div>
@@ -414,7 +430,7 @@
                 <button onclick="switchProfileTab('daily')" id="tab-daily" class="p-4 flex-1 min-w-[150px] text-center font-bold text-gray-400 border-b-2 border-transparent transition-all"><i class="fa-solid fa-clipboard-list mr-1"></i> 2. อาการประจำวัน & ESAS</button>
                 <button onclick="switchProfileTab('morphine')" id="tab-morphine" class="p-4 flex-1 min-w-[150px] text-center font-bold text-gray-400 border-b-2 border-transparent transition-all"><i class="fa-solid fa-syringe mr-1"></i> 3. บันทึกยา Morphine</button>
                 <button onclick="switchProfileTab('mdnotes')" id="tab-mdnotes" class="p-4 flex-1 min-w-[150px] text-center font-bold text-gray-400 border-b-2 border-transparent transition-all"><i class="fa-solid fa-users-medical mr-1"></i> 4. บันทึกสหวิชาชีพ</button>
-                <button onclick="switchProfileTab('visits')" id="tab-visits" class="p-4 flex-1 min-w-[150px] text-center font-bold text-gray-400 border-b-2 border-transparent transition-all"><i class="fa-solid fa-house-chimney-medical mr-1"></i> 5. แผนเยี่ยมบ้าน & Checklist (6 ครั้ง)</button>
+                <button onclick="switchProfileTab('visits')" id="tab-visits" class="p-4 flex-1 min-w-[150px] text-center font-bold text-gray-400 border-b-2 border-transparent transition-all"><i class="fa-solid fa-house-chimney-medical mr-1"></i> 5. แผนเยี่ยมบ้าน & Checklist</button>
                 <button onclick="switchProfileTab('acp-timeline')" id="tab-acp-timeline" class="p-4 flex-1 min-w-[150px] text-center font-bold text-gray-400 border-b-2 border-transparent transition-all"><i class="fa-solid fa-timeline mr-1"></i> 6. Advanced Care Plan</button>
                 <button onclick="switchProfileTab('hospital-history')" id="tab-hospital-history" class="p-4 flex-1 min-w-[150px] text-center font-bold text-gray-400 border-b-2 border-transparent transition-all"><i class="fa-solid fa-hospital mr-1"></i> 7. รักษาต่าง รพ.</button>
             </div>
@@ -658,9 +674,16 @@
                         </button>
                     </form>
 
-                    <div class="glass-panel p-4 h-full min-h-[300px]">
-                        <h4 class="text-sm font-bold text-starlight-cyan mb-2"><i class="fa-solid fa-chart-area mr-2"></i> กราฟระดับความปวดสัมพันธ์กับการใช้ Morphine</h4>
-                        <div class="h-80"><canvas id="morphinePainChart"></canvas></div>
+                    <!-- แยกกราฟ Morphine เป็น 2 กราฟ -->
+                    <div class="space-y-4">
+                        <div class="glass-panel p-4 min-h-[300px]">
+                            <h4 class="text-sm font-bold text-starlight-cyan mb-2"><i class="fa-solid fa-chart-line mr-2"></i> กราฟ Total Daily Dose และระดับความปวด</h4>
+                            <div class="h-64"><canvas id="morphineTotalChart"></canvas></div>
+                        </div>
+                        <div class="glass-panel p-4 min-h-[300px]">
+                            <h4 class="text-sm font-bold text-pink-400 mb-2"><i class="fa-solid fa-bolt mr-2"></i> กราฟ Breakthrough Dose และระดับความปวด</h4>
+                            <div class="h-64"><canvas id="morphineBreakthroughChart"></canvas></div>
+                        </div>
                     </div>
                 </div>
 
@@ -772,6 +795,9 @@
                                 <option value="Comfort Care">Comfort Care (มุ่งเน้นความสุขสบายสูงสุด ปฏิเสธการรักษายืดชีพ)</option>
                                 <option value="Palliative Care">Palliative Care (ประคับประคองตามแนวทางและขั้นตอน)</option>
                                 <option value="Life-prolonging">Life-prolonging (ยืดชีวิตตามความประสงค์ญาติ)</option>
+                                <option value="Full Resuscitation">Full Resuscitation (ช่วยชีวิตเต็มที่)</option>
+                                <option value="Full Medication">Full Medication (ให้ยาเต็มที่ แต่งดหัตถการรุนแรง)</option>
+                                <option value="Curative treatment">Curative treatment (มุ่งเน้นการรักษาให้หายขาด)</option>
                             </select>
                         </div>
                         <div class="space-y-2 mb-4 bg-white/5 p-3 rounded border border-white/5">
@@ -866,7 +892,7 @@
                         <div><label class="block text-sm text-gray-400 mb-1">เลขบัตรประชาชน <span class="text-red-500">*</span></label><input type="text" required id="reg-cid" class="glass-input w-full p-2 rounded"></div>
                         <div><label class="block text-sm text-gray-400 mb-1">สิทธิ์การรักษา</label>
                             <select id="reg-right" onchange="toggleInput('reg-right', 'reg-right-other', 'อื่นๆ')" class="glass-input w-full p-2 rounded text-white">
-                                <option>UC ผู้สูงอายุ</option><option>กรมบัญชีกลาง</option><option>ประกันสังคม</option><option>UC นอกเขต</option><option>อื่นๆ</option>
+                                <option>UC ในเขต</option><option>UC นอกเขต</option><option>UC ผู้สูงอายุ</option><option>กรมบัญชีกลาง</option><option>ประกันสังคม</option><option>อื่นๆ</option>
                             </select>
                         </div>
                         <div id="reg-right-other-container" class="hidden"><label class="block text-sm text-starlight-gold mb-1">ระบุสิทธิ์อื่น ๆ</label><input type="text" id="reg-right-other" class="glass-input w-full p-2 rounded"></div>
@@ -891,7 +917,16 @@
                         <div>
                             <label class="block text-sm text-gray-400 mb-1">เขตรพ.สต.รับผิดชอบ <span class="text-red-500">*</span></label>
                             <select id="reg-pcu" onchange="toggleInput('reg-pcu', 'reg-pcu-other', 'นอกเขต')" class="glass-input w-full p-2 rounded">
-                                <option>PCU ทับคล้อ</option><option>รพ.สต. บ้านสายดงยาง</option><option>รพ.สต. เขาทราย</option><option>รพ.สต. บ้านวังแดง</option><option>รพ.สต. บ้านเขาเจ็ดลูก(ไดวน)</option><option>รพ.สต. ตำบลเขาเจ็ดลูก</option><option>รพ.สต. บ้านท้ายทุ่งหมู่2</option><option>รพ.สต. ตำบลท้ายทุ่ง(วังกระชัน)</option><option>รพ.สต. บ้านไดอีเผือก</option><option>นอกเขต</option>
+                                <option value="รพ.สต. เขาทราย">รพ.สต. เขาทราย</option>
+                                <option value="รพ.สต. บ้านวังแดง">รพ.สต. บ้านวังแดง</option>
+                                <option value="รพ.สต. บ้านเขาเจ็ดลูก(ไดวน)">รพ.สต. บ้านเขาเจ็ดลูก(ไดวน)</option>
+                                <option value="รพ.สต. บ้านไดอีเผือก">รพ.สต. บ้านไดอีเผือก</option>
+                                <option value="รพ.สต. บ้านสายดงยาง">รพ.สต. บ้านสายดงยาง</option>
+                                <option value="รพ.สต. ตำบลเขาเจ็ดลูก">รพ.สต. ตำบลเขาเจ็ดลูก</option>
+                                <option value="PCU ทับคล้อ">PCU ทับคล้อ</option>
+                                <option value="รพ.สต. บ้านท้ายทุ่งหมู่2">รพ.สต. บ้านท้ายทุ่งหมู่2</option>
+                                <option value="รพ.สต. ตำบลท้ายทุ่ง(วังกระชัน)">รพ.สต. ตำบลท้ายทุ่ง(วังกระชัน)</option>
+                                <option value="นอกเขต">นอกเขต</option>
                             </select>
                         </div>
                         <div id="reg-pcu-other-container" class="hidden"><label class="block text-sm text-starlight-gold mb-1">ระบุนอกเขต</label><input type="text" id="reg-pcu-other" class="glass-input w-full p-2 rounded"></div>
@@ -972,7 +1007,7 @@
                         <div><label class="block text-sm text-gray-400 mb-1">เลขบัตรประชาชน <span class="text-red-500">*</span></label><input type="text" required id="edit-cid" class="glass-input w-full p-2 rounded"></div>
                         <div><label class="block text-sm text-gray-400 mb-1">สิทธิ์การรักษา</label>
                             <select id="edit-right" onchange="toggleInput('edit-right', 'edit-right-other', 'อื่นๆ')" class="glass-input w-full p-2 rounded text-white">
-                                <option>UC ผู้สูงอายุ</option><option>กรมบัญชีกลาง</option><option>ประกันสังคม</option><option>UC นอกเขต</option><option>อื่นๆ</option>
+                                <option>UC ในเขต</option><option>UC นอกเขต</option><option>UC ผู้สูงอายุ</option><option>กรมบัญชีกลาง</option><option>ประกันสังคม</option><option>อื่นๆ</option>
                             </select>
                         </div>
                         <div id="edit-right-other-container" class="hidden"><label class="block text-sm text-starlight-gold mb-1">ระบุสิทธิ์อื่น ๆ</label><input type="text" id="edit-right-other" class="glass-input w-full p-2 rounded"></div>
@@ -997,7 +1032,16 @@
                         <div>
                             <label class="block text-sm text-gray-400 mb-1">เขตรพ.สต.รับผิดชอบ <span class="text-red-500">*</span></label>
                             <select id="edit-pcu" onchange="toggleInput('edit-pcu', 'edit-pcu-other', 'นอกเขต')" class="glass-input w-full p-2 rounded">
-                                <option>PCU ทับคล้อ</option><option>รพ.สต. บ้านสายดงยาง</option><option>รพ.สต. เขาทราย</option><option>รพ.สต. บ้านวังแดง</option><option>นอกเขต</option>
+                                <option value="รพ.สต. เขาทราย">รพ.สต. เขาทราย</option>
+                                <option value="รพ.สต. บ้านวังแดง">รพ.สต. บ้านวังแดง</option>
+                                <option value="รพ.สต. บ้านเขาเจ็ดลูก(ไดวน)">รพ.สต. บ้านเขาเจ็ดลูก(ไดวน)</option>
+                                <option value="รพ.สต. บ้านไดอีเผือก">รพ.สต. บ้านไดอีเผือก</option>
+                                <option value="รพ.สต. บ้านสายดงยาง">รพ.สต. บ้านสายดงยาง</option>
+                                <option value="รพ.สต. ตำบลเขาเจ็ดลูก">รพ.สต. ตำบลเขาเจ็ดลูก</option>
+                                <option value="PCU ทับคล้อ">PCU ทับคล้อ</option>
+                                <option value="รพ.สต. บ้านท้ายทุ่งหมู่2">รพ.สต. บ้านท้ายทุ่งหมู่2</option>
+                                <option value="รพ.สต. ตำบลท้ายทุ่ง(วังกระชัน)">รพ.สต. ตำบลท้ายทุ่ง(วังกระชัน)</option>
+                                <option value="นอกเขต">นอกเขต</option>
                             </select>
                         </div>
                         <div id="edit-pcu-other-container" class="hidden"><label class="block text-sm text-starlight-gold mb-1">ระบุนอกเขต</label><input type="text" id="edit-pcu-other" class="glass-input w-full p-2 rounded"></div>
@@ -1102,7 +1146,7 @@
         </div>
     </div>
 
-    <!-- PATIENT DELETE CONFIRMATION MODAL (Custom Alert replacement) -->
+    <!-- PATIENT DELETE CONFIRMATION MODAL -->
     <div id="delete-confirm-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center hidden no-print">
         <div class="glass-panel p-6 max-w-md w-full m-4 border border-starlight-red/40 bg-space-950">
             <h3 class="text-xl font-bold text-starlight-red mb-3 flex items-center"><i class="fa-solid fa-triangle-exclamation mr-2 animate-bounce"></i> ลบข้อมูลเวชระเบียนถาวร</h3>
@@ -1235,7 +1279,10 @@
         let pcuChartInstance = null;
         let patEsasRadarInstance = null;
         let patVitalsTrendInstance = null;
-        let morphinePainChartInstance = null;
+        
+        // แยกตัวแปรเก็บอินสแตนซ์กราฟ 2 ตัว
+        let morphineTotalChartInstance = null;
+        let morphineBreakthroughChartInstance = null;
 
         // ==========================================
         //  INITIALIZATION
@@ -1289,7 +1336,7 @@
             
             patients = patients.map(p => ({
                 id: p.id, name: p.name, age: p.age, cid: p.cid || '', hn: p.hn,
-                right: p.right_care || 'UC ผู้สูงอายุ', rightOther: p.right_care_other || '',
+                right: p.right_care || 'UC ในเขต', rightOther: p.right_care_other || '',
                 address: p.address || { no: '', moo: '', road: '', sub: '', dist: 'ทับคล้อ', prov: 'พิจิตร', zip: '66230' },
                 pcu: p.pcu || 'PCU ทับคล้อ', pcuOther: p.pcu_other || '',
                 disease: p.disease || 'Cancer', diseaseOther: p.disease_other || '',
@@ -1482,6 +1529,19 @@
                     visitBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold border bg-orange-500/20 text-orange-400 border-orange-500/30 animate-pulse shadow-[0_0_8px_rgba(249,115,22,0.4)]"><i class="fa-solid fa-house-medical-flag"></i> รอเยี่ยมบ้าน (${vCount}/6)</span>`;
                 }
 
+                // Process extra display data
+                let shortACP = 'ไม่ระบุ';
+                if (p.acpLogs && p.acpLogs.length > 0) {
+                    shortACP = p.acpLogs[0].goal;
+                } else if (p.acp) {
+                    shortACP = p.acp;
+                }
+
+                let relPhone = 'ไม่มีข้อมูล';
+                if (p.contacts && p.contacts.length > 0) {
+                    relPhone = p.contacts[0].phone || 'ไม่มีข้อมูล';
+                }
+
                 const card = document.createElement('div');
                 card.className = `glass-panel p-5 border-t-4 ${p.isPinned ? 'border-t-starlight-gold shadow-[0_0_15px_rgba(244,208,63,0.15)]' : 'border-t-starlight-cyan'} hover:bg-white/5 transition duration-300 cursor-pointer relative group`;
                 card.innerHTML = `
@@ -1501,9 +1561,12 @@
                             </div>
                         </div>
                         <div class="space-y-2 text-xs text-gray-300 bg-space-950/40 p-3 rounded-lg border border-white/5">
+                            <p class="flex justify-between"><span class="text-gray-500">การวินิจฉัย (Dx):</span> <span class="text-white truncate max-w-[150px] font-medium" title="${p.diagnosis || '-'}">${p.diagnosis || '-'}</span></p>
                             <p class="flex justify-between"><span class="text-gray-500">กลุ่มโรค:</span> <span class="text-pink-400 font-bold">${p.disease}</span></p>
                             <p class="flex justify-between"><span class="text-gray-500">PPS:</span> <span class="text-starlight-gold font-bold">${p.pps}%</span></p>
-                            <p class="flex justify-between"><span class="text-gray-500">เขตรพ.สต:</span> <span class="truncate max-w-[120px]">${p.pcu}</span></p>
+                            <p class="flex justify-between"><span class="text-gray-500">รพ.สต.:</span> <span class="text-starlight-cyan truncate max-w-[140px]">${p.pcu}</span></p>
+                            <p class="flex justify-between"><span class="text-gray-500">ACP:</span> <span class="text-green-400 truncate max-w-[140px]" title="${shortACP}">${shortACP}</span></p>
+                            <p class="flex justify-between"><span class="text-gray-500">เบอร์ญาติ:</span> <span>${relPhone}</span></p>
                             ${p.isPinned ? `<p class="border-t border-white/5 pt-1 mt-1 text-starlight-gold text-[11px] truncate"><i class="fa-solid fa-thumbtack mr-1"></i> โฟกัส: ${p.pinnedReason}</p>` : ''}
                         </div>
                     </div>
@@ -2231,17 +2294,20 @@
                 const labels = rev.map(r => r.date.split('T')[0]);
                 const before = rev.map(r => r.painBefore);
                 const after = rev.map(r => r.painAfter);
-                const doses = rev.map(r => r.dose);
+                
+                const totalDoses = rev.map(r => r.type.includes('Total daily dose') ? r.dose : null);
+                const breakthroughDoses = rev.map(r => r.type.includes('Breakthrough') ? r.dose : null);
 
-                if(morphinePainChartInstance) morphinePainChartInstance.destroy();
-                const ctxMoChart = document.getElementById('morphinePainChart');
-                if(ctxMoChart) {
-                    morphinePainChartInstance = new Chart(ctxMoChart.getContext('2d'), {
+                // Chart 1: Total Daily Dose
+                if(morphineTotalChartInstance) morphineTotalChartInstance.destroy();
+                const ctxTotal = document.getElementById('morphineTotalChart');
+                if(ctxTotal) {
+                    morphineTotalChartInstance = new Chart(ctxTotal.getContext('2d'), {
                         type: 'bar',
                         data: {
                             labels: labels,
                             datasets: [
-                                { label: 'ขนาดยาเดี่ยว (mg)', type: 'bar', data: doses, backgroundColor: 'rgba(236,72,153,0.3)', borderColor: '#EC4899', borderWidth: 1, yAxisID: 'y1' },
+                                { label: 'Total daily dose (mg)', type: 'bar', data: totalDoses, backgroundColor: 'rgba(102, 252, 241, 0.4)', borderColor: '#66FCF1', borderWidth: 1, yAxisID: 'y1' },
                                 { label: 'Pain ก่อนบริหาร', type: 'line', data: before, borderColor: '#FF4C4C', fill: false, tension: 0.1, yAxisID: 'y' },
                                 { label: 'Pain หลังประเมิน', type: 'line', data: after, borderColor: '#4ade80', fill: false, tension: 0.1, yAxisID: 'y' }
                             ]
@@ -2250,9 +2316,38 @@
                             responsive: true,
                             maintainAspectRatio: false,
                             scales: {
-                                y: { type: 'linear', display: true, position: 'left', min: 0, max: 10, title: { display: true, text: 'Pain Score' } },
-                                y1: { type: 'linear', display: true, position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'Dosage (mg)' } }
-                            }
+                                y: { type: 'linear', display: true, position: 'left', min: 0, max: 10, title: { display: true, text: 'Pain Score' }, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#E2E8F0' } },
+                                y1: { type: 'linear', display: true, position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'Dosage (mg)' }, ticks: { color: '#E2E8F0' } },
+                                x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#E2E8F0' } }
+                            },
+                            plugins: { legend: { labels: { color: '#E2E8F0' } } }
+                        }
+                    });
+                }
+
+                // Chart 2: Breakthrough Dose
+                if(morphineBreakthroughChartInstance) morphineBreakthroughChartInstance.destroy();
+                const ctxBreak = document.getElementById('morphineBreakthroughChart');
+                if(ctxBreak) {
+                    morphineBreakthroughChartInstance = new Chart(ctxBreak.getContext('2d'), {
+                        type: 'bar',
+                        data: {
+                            labels: labels,
+                            datasets: [
+                                { label: 'Breakthrough dose (mg)', type: 'bar', data: breakthroughDoses, backgroundColor: 'rgba(236,72,153,0.4)', borderColor: '#EC4899', borderWidth: 1, yAxisID: 'y1' },
+                                { label: 'Pain ก่อนบริหาร', type: 'line', data: before, borderColor: '#FF4C4C', fill: false, tension: 0.1, yAxisID: 'y' },
+                                { label: 'Pain หลังประเมิน', type: 'line', data: after, borderColor: '#4ade80', fill: false, tension: 0.1, yAxisID: 'y' }
+                            ]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            scales: {
+                                y: { type: 'linear', display: true, position: 'left', min: 0, max: 10, title: { display: true, text: 'Pain Score' }, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#E2E8F0' } },
+                                y1: { type: 'linear', display: true, position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'Dosage (mg)' }, ticks: { color: '#E2E8F0' } },
+                                x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#E2E8F0' } }
+                            },
+                            plugins: { legend: { labels: { color: '#E2E8F0' } } }
                         }
                     });
                 }
@@ -2609,16 +2704,15 @@
                                 <select id="visit-${i}-unit" ${isDisabled ? 'disabled' : ''} class="glass-input w-full p-2.5 rounded text-xs text-starlight-gold font-bold">
                                     <option value="" disabled ${!valUnit ? 'selected' : ''}>-- เลือกหน่วยงาน --</option>
                                     <option value="รพ.ทับคล้อ" ${valUnit === 'รพ.ทับคล้อ' ? 'selected' : ''}>รพ.ทับคล้อ</option>
-                                    <option value="PCU ทับคล้อ" ${valUnit === 'PCU ทับคล้อ' ? 'selected' : ''}>PCU ทับคล้อ</option>
-                                    <option value="รพ.สต. บ้านสายดงยาง" ${valUnit === 'รพ.สต. บ้านสายดงยาง' ? 'selected' : ''}>รพ.สต. บ้านสายดงยาง</option>
                                     <option value="รพ.สต. เขาทราย" ${valUnit === 'รพ.สต. เขาทราย' ? 'selected' : ''}>รพ.สต. เขาทราย</option>
                                     <option value="รพ.สต. บ้านวังแดง" ${valUnit === 'รพ.สต. บ้านวังแดง' ? 'selected' : ''}>รพ.สต. บ้านวังแดง</option>
                                     <option value="รพ.สต. บ้านเขาเจ็ดลูก(ไดวน)" ${valUnit === 'รพ.สต. บ้านเขาเจ็ดลูก(ไดวน)' ? 'selected' : ''}>รพ.สต. บ้านเขาเจ็ดลูก(ไดวน)</option>
+                                    <option value="รพ.สต. บ้านไดอีเผือก" ${valUnit === 'รพ.สต. บ้านไดอีเผือก' ? 'selected' : ''}>รพ.สต. บ้านไดอีเผือก</option>
+                                    <option value="รพ.สต. บ้านสายดงยาง" ${valUnit === 'รพ.สต. บ้านสายดงยาง' ? 'selected' : ''}>รพ.สต. บ้านสายดงยาง</option>
                                     <option value="รพ.สต. ตำบลเขาเจ็ดลูก" ${valUnit === 'รพ.สต. ตำบลเขาเจ็ดลูก' ? 'selected' : ''}>รพ.สต. ตำบลเขาเจ็ดลูก</option>
+                                    <option value="PCU ทับคล้อ" ${valUnit === 'PCU ทับคล้อ' ? 'selected' : ''}>PCU ทับคล้อ</option>
                                     <option value="รพ.สต. บ้านท้ายทุ่งหมู่2" ${valUnit === 'รพ.สต. บ้านท้ายทุ่งหมู่2' ? 'selected' : ''}>รพ.สต. บ้านท้ายทุ่งหมู่2</option>
                                     <option value="รพ.สต. ตำบลท้ายทุ่ง(วังกระชัน)" ${valUnit === 'รพ.สต. ตำบลท้ายทุ่ง(วังกระชัน)' ? 'selected' : ''}>รพ.สต. ตำบลท้ายทุ่ง(วังกระชัน)</option>
-                                    <option value="รพ.สต. บ้านไดอีเผือก" ${valUnit === 'รพ.สต. บ้านไดอีเผือก' ? 'selected' : ''}>รพ.สต. บ้านไดอีเผือก</option>
-                                    <option value="รพ.สต." ${valUnit === 'รพ.สต.' ? 'selected' : ''}>รพ.สต.</option>
                                     <option value="นอกเขต" ${valUnit === 'นอกเขต' ? 'selected' : ''}>นอกเขต</option>
                                 </select>
                             </div>
